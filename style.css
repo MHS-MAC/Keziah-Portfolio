@@ -184,3 +184,70 @@ a{color:inherit}
   .video-frame-shell--portrait{margin:0 auto!important;width:min(100%,340px)!important}
 }
 @media(prefers-reduced-motion:reduce){.video-project{transition:none!important}}
+
+/* V5: Graphic design poster pair, slideshow, 5-piece modelling grid, stacked videos. */
+.poster-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;width:min(100%,430px);margin:46px auto 0}
+.poster-pair .art-poster{width:100%;margin:0}
+
+.slideshow-feature{grid-column:1/-1;width:min(100%,980px);margin:90px auto 0;text-align:center}
+.slideshow-copy h3{font-size:clamp(20px,2vw,26px);font-weight:800;color:var(--muted);letter-spacing:-.4px;margin:0 0 8px}
+.slideshow-copy p{font-size:14px;font-weight:700;line-height:1.4;margin:0 0 26px}
+.slideshow{position:relative;outline-offset:6px;box-shadow:0 20px 42px rgba(17,33,62,.14);background:#231f20}
+.slideshow-viewport{overflow:hidden;aspect-ratio:16/9}
+.slideshow-track{display:flex;height:100%;transition:transform .6s var(--ease);touch-action:pan-y}
+.slideshow-track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.slide-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:rgba(243,241,238,.9);color:var(--ink);font-size:30px;line-height:1;padding:0 0 4px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transition:opacity .25s,background .2s,transform .25s var(--ease)}
+.slide-prev{left:14px}.slide-next{right:14px}
+.slideshow:hover .slide-nav,.slideshow:focus-within .slide-nav{opacity:1}
+.slide-nav:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.slide-counter{position:absolute;right:14px;bottom:12px;background:rgba(17,33,62,.72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;opacity:0;transition:opacity .25s}
+.slideshow:hover .slide-counter,.slideshow:focus-within .slide-counter{opacity:1}
+.slide-dots{display:flex;justify-content:center;gap:9px;margin:20px 0 30px}
+.slide-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);transition:background .2s,transform .2s}
+.slide-dots button[aria-current="true"]{background:var(--muted);transform:scale(1.25)}
+@media(hover:none){.slide-nav,.slide-counter{opacity:1}}
+
+.model-images{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.art-model--third{grid-column:span 2;height:175px}
+.art-model--half{grid-column:span 3;height:235px}
+.art-model--half img{background:#fff}
+.art-model--exterior img{object-position:center 72%}
+.art-model.art-model--board img{object-position:center 43%}
+.art-model:last-child img{object-position:center 72%}
+
+.video-stack{display:flex;flex-direction:column;gap:56px;min-width:0}
+.video-showcase{align-items:center}
+@media(max-width:980px){
+  .art-model--third{height:150px}
+  .art-model--half{height:200px}
+}
+@media(max-width:720px){
+  .poster-pair{margin-top:30px;gap:12px}
+  .slideshow-feature{margin-top:56px}
+  .slide-nav{width:38px;height:38px;font-size:24px}
+  .slide-prev{left:8px}.slide-next{right:8px}
+  .model-images{gap:10px}
+  .art-model--third{height:120px}
+  .art-model--half{height:165px}
+}
+@media(max-width:760px){
+  .video-stack{gap:48px}
+}
+@media(max-width:420px){
+  .model-images{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art-model--third,.art-model--half{grid-column:span 1;height:130px}
+  .art-model--third:first-child{grid-column:1/-1;height:170px}
+}
+
+/* V6: videos and the slideshow inside the gallery columns. */
+.gallery-media{margin:0;min-width:0}
+.gallery-video-shell{aspect-ratio:16/9;background:#111c2a;overflow:hidden}
+.gallery-video-shell--portrait{aspect-ratio:9/16;background:#131313}
+.gallery-video-shell iframe,.gallery-video-shell video{display:block;width:100%;height:100%;border:0;object-fit:contain}
+.gallery-media figcaption{font-size:12px;font-weight:700;color:var(--muted);margin-top:10px;line-height:1.35}
+.gallery-media .slideshow{box-shadow:none}
+.gallery-media .slide-dots{margin:12px 0 0;gap:7px}
+.gallery-media .slide-dots button{width:7px;height:7px}
+.gallery-media .slide-nav{width:34px;height:34px;font-size:22px}
+.gallery-media .slide-prev{left:8px}.gallery-media .slide-next{right:8px}
+@media(max-width:720px){.gallery-media figcaption{font-size:10px;margin-top:6px}}

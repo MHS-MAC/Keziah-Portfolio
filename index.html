@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f1ee">
-  <meta name="description" content="The graphic design, video design, physical modeling, and photography portfolio of Keziah Ramessar.">
+  <meta name="description" content="The graphic design, video design, physical and digital modelling, and photography portfolio of Keziah Ramessar.">
   <title>Keziah Ramessar — Portfolio</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -39,23 +39,62 @@
         <div class="feature-copy scroll-reveal" style="--reveal-delay:120ms">
           <h2 id="design-title">Graphic Design</h2>
           <p>Experienced in Canva and Adobe<br>Photoshop &amp; Illustrator</p>
-          <button class="art art-poster" data-image="exam" type="button" aria-label="Enlarge exam preparation graphic design">
-            <img src="exam.png" width="537" height="599" alt="Exam preparation poster">
-          </button>
+          <div class="poster-pair">
+            <button class="art art-poster" data-image="exam" type="button" aria-label="Enlarge exam preparation graphic design">
+              <img src="exam.png" width="537" height="599" alt="Exam preparation poster">
+            </button>
+            <button class="art art-poster" data-image="eating" type="button" aria-label="Enlarge Eating Enough for Your Body infographic">
+              <img src="eating-enough.png" width="1535" height="2304" loading="lazy" alt="Eating Enough for Your Body infographic on eating disorders and the media">
+            </button>
+          </div>
+        </div>
+
+        <div class="slideshow-feature scroll-reveal">
+          <div class="slideshow-copy">
+            <h3>The Alley — Brand Assessment</h3>
+            <p>Social media package: brand research, competitor analysis and campaign strategy.</p>
+          </div>
+          <div class="slideshow" id="alley-slideshow" role="region" aria-roledescription="carousel" aria-label="The Alley brand assessment slides" tabindex="0">
+            <div class="slideshow-viewport">
+              <div class="slideshow-track">
+                <img src="alley-slide-1.jpg" width="2000" height="1125" alt="Slide 1: The Alley, Brand Assessment, by Keziah Ramessar">
+                <img src="alley-slide-2.jpg" width="2000" height="1125" loading="lazy" alt="Slide 2: Visual documentation of drinks, storefront, interior, logo and colour scheme">
+                <img src="alley-slide-3.jpg" width="2000" height="1125" loading="lazy" alt="Slide 3: Who is The Alley? Brand history, target audience, messaging and existing story">
+                <img src="alley-slide-4.jpg" width="2000" height="1125" loading="lazy" alt="Slide 4: Competition with Chatime, comparison table">
+                <img src="alley-slide-5.jpg" width="2000" height="1125" loading="lazy" alt="Slide 5: Critiques of the logo and social media">
+                <img src="alley-slide-6.jpg" width="2000" height="1125" loading="lazy" alt="Slide 6: The big idea and social strategy">
+                <img src="alley-slide-7.jpg" width="2000" height="1125" loading="lazy" alt="Slide 7: Part 2 video thumbnails">
+              </div>
+            </div>
+            <button class="slide-nav slide-prev" type="button" aria-label="Previous slide">&#8249;</button>
+            <button class="slide-nav slide-next" type="button" aria-label="Next slide">&#8250;</button>
+            <div class="slide-counter" aria-live="polite">1 / 7</div>
+          </div>
+          <div class="slide-dots" aria-label="Choose a slide"></div>
+          <a class="gallery-link" href="the-alley-brand-assessment.pdf" target="_blank" rel="noopener noreferrer">VIEW FULL PDF <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section class="feature feature-model" aria-labelledby="model-title">
         <div class="feature-copy scroll-reveal">
-          <h2 id="model-title">Physical Modeling</h2>
-          <p>Experience designing and building Board<br>Games, 3D Architectural Models, etc.</p>
+          <h2 id="model-title">Physical and Digital Modelling</h2>
+          <p>Experience designing and building Board<br>Games, 3D Architectural Models, and<br>digital models in SketchUp</p>
         </div>
         <div class="model-images scroll-reveal" style="--reveal-delay:120ms">
-          <button class="art art-model" data-image="model3" type="button" aria-label="Enlarge architectural model">
+          <button class="art art-model art-model--third" data-image="model-cutout" type="button" aria-label="Enlarge architectural model overview">
+            <img src="model-cutout.jpg" width="2400" height="1324" loading="lazy" alt="Handcrafted architectural model of an apartment with kitchen, dining and living areas">
+          </button>
+          <button class="art art-model art-model--third" data-image="model3" type="button" aria-label="Enlarge architectural model">
             <img src="model3.jpg" width="4032" height="1816" loading="lazy" alt="Handcrafted architectural room model">
           </button>
-          <button class="art art-model" data-image="board" type="button" aria-label="Enlarge board game model">
+          <button class="art art-model art-model--third art-model--board" data-image="board" type="button" aria-label="Enlarge board game model">
             <img src="board.jpg" width="2622" height="3100" loading="lazy" alt="Colorful handmade board game">
+          </button>
+          <button class="art art-model art-model--half" data-image="sketchup-floorplan" type="button" aria-label="Enlarge SketchUp floor plan model">
+            <img src="sketchup-floorplan.png" width="1203" height="825" loading="lazy" alt="SketchUp 3D floor plan of a house">
+          </button>
+          <button class="art art-model art-model--half art-model--exterior" data-image="sketchup-exterior" type="button" aria-label="Enlarge SketchUp exterior model">
+            <img src="sketchup-exterior.png" width="1057" height="916" loading="lazy" alt="SketchUp exterior model of a house with rooftop solar panels">
           </button>
         </div>
       </section>
@@ -83,6 +122,7 @@
           <h2 id="video-title">Video Design</h2>
         </div>
         <div class="video-showcase">
+          <div class="video-stack">
           <article class="video-project scroll-reveal" style="--reveal-delay:80ms">
             <div class="video-frame-shell">
               <iframe class="video-player"
@@ -96,6 +136,20 @@
             <h3>Anhedonia</h3>
             <a class="gallery-link" href="https://www.youtube.com/watch?v=C4yd-5yt0YA" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE <span aria-hidden="true">↗</span></a>
           </article>
+          <article class="video-project scroll-reveal" style="--reveal-delay:120ms">
+            <div class="video-frame-shell">
+              <iframe class="video-player"
+                      src="https://www.youtube-nocookie.com/embed/oR8D3nGUqy0?rel=0"
+                      title="Short Documentary — Video Design by Keziah Ramessar"
+                      loading="lazy"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen></iframe>
+            </div>
+            <h3>Short Documentary</h3>
+            <a class="gallery-link" href="https://www.youtube.com/watch?v=oR8D3nGUqy0" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE <span aria-hidden="true">↗</span></a>
+          </article>
+          </div>
           <article class="video-project video-project--portrait scroll-reveal" style="--reveal-delay:160ms">
             <div class="video-frame-shell video-frame-shell--portrait">
               <video class="video-player" controls playsinline preload="metadata" aria-label="The Alley Fuels Waterloo Students video">

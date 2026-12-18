@@ -5,10 +5,13 @@ const images = [
   { id: 'lady', src: 'lady.jpg', alt: 'Lady Macbeth graphic design', width: 409, height: 1024 },
   { id: 'bio', src: 'bio.jpg', alt: 'Guy de Maupassant biography design', width: 800, height: 2000 },
   { id: 'exam', src: 'exam.png', alt: 'Exam preparation graphic design', width: 537, height: 599 },
-  { id: 'model1', src: 'model1.jpg', alt: 'Architectural model, kitchen and dining area', width: 3293, height: 1816 },
+  { id: 'eating', src: 'eating-enough.png', alt: 'Eating Enough for Your Body infographic', width: 1535, height: 2304 },
+  { id: 'model-cutout', src: 'model-cutout.jpg', alt: 'Architectural model, full apartment overview', width: 2400, height: 1324 },
   { id: 'board', src: 'board.jpg', alt: 'Handmade Trailblazer board game', width: 2622, height: 3100 },
   { id: 'model2', src: 'model2.jpg', alt: 'Architectural model kitchen', width: 3671, height: 1653 },
   { id: 'model3', src: 'model3.jpg', alt: 'Architectural model dining room', width: 4032, height: 1816 },
+  { id: 'sketchup-floorplan', src: 'sketchup-floorplan.png', alt: 'SketchUp 3D floor plan', width: 1203, height: 825 },
+  { id: 'sketchup-exterior', src: 'sketchup-exterior.png', alt: 'SketchUp exterior model with solar panels', width: 1057, height: 916 },
   { id: 'coast', src: 'coast.jpg', alt: 'Coastal landscape', width: 3840, height: 2160 },
   { id: 'fountain', src: 'fountain.jpg', alt: 'Stone fountain and sculpture', width: 7985, height: 3768 },
   { id: 'bridge', src: 'bridge.jpg', alt: 'Bridge on the river', width: 3459, height: 1732 },
@@ -19,39 +22,99 @@ const images = [
   { id: 'sunset', src: 'sunset.jpg', alt: 'Waterfront sunset', width: 4000, height: 1848 }
 ];
 const byId = new Map(images.map(item => [item.id, item]));
-const galleryArrangement = {
-  left: ['shore', 'iceberg2', 'model2', 'board'],
-  right: ['fountain', 'bridge', 'iceberg', 'coast', 'sunset', 'model1', 'model3', 'exam']
-};
-const gallerySequence = [
-  'shore','fountain','bridge','iceberg','coast','iceberg2','sunset',
-  'model2','model1','board','model3','exam'
+// Everything shown on the home page also appears here: images, videos and the slideshow.
+// Items are placed one by one into whichever column is currently shorter, so the
+// two columns stay balanced without cropping anything.
+const galleryOrder = [
+  'shore', 'fountain', 'lady', 'bridge', 'iceberg',
+  { type: 'youtube', id: 'C4yd-5yt0YA', title: 'Anhedonia' },
+  'model-cutout', 'bio', 'coast', 'sketchup-exterior',
+  { type: 'slideshow', title: 'The Alley — Brand Assessment' },
+  'iceberg2', 'eating', 'model2', 'sunset',
+  { type: 'mp4', src: 'the-alley-fuels-waterloo-students.mp4', title: 'The Alley Fuels Waterloo Students', portrait: true },
+  'sketchup-floorplan', 'board', 'model3',
+  'exam',
+  { type: 'youtube', id: 'oR8D3nGUqy0', title: 'Short Documentary' }
 ];
+const gallerySequence = galleryOrder.filter(entry => typeof entry === 'string');
 
-const galleryColumns = document.getElementById('gallery-columns');
-for (const side of ['left', 'right']) {
-  const column = document.createElement('div');
-  column.className = `gallery-column gallery-column--${side}`;
-  galleryArrangement[side].forEach((id, index) => {
-    const item = byId.get(id);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'art gallery-art scroll-reveal';
-    button.dataset.image = id;
-    button.style.setProperty('--reveal-delay', `${Math.min(index % 3, 2) * 55}ms`);
-    button.setAttribute('aria-label', `Enlarge ${item.alt}`);
+function relativeHeight(entry) {
+  if (typeof entry === 'string') { const item = byId.get(entry); return item.height / item.width; }
+  if (entry.type === 'slideshow') return 9 / 16 + 0.1;
+  return (entry.portrait ? 16 / 9 : 9 / 16) + 0.08;
+}
+
+function galleryTile(entry, index) {
+  let tile;
+  if (typeof entry === 'string') {
+    const item = byId.get(entry);
+    tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'art gallery-art';
+    tile.dataset.image = entry;
+    tile.setAttribute('aria-label', `Enlarge ${item.alt}`);
     const img = document.createElement('img');
     img.src = item.src;
     img.alt = item.alt;
     img.width = item.width;
     img.height = item.height;
-    img.loading = index < 2 ? 'eager' : 'lazy';
+    img.loading = index < 3 ? 'eager' : 'lazy';
     img.decoding = 'async';
-    button.append(img);
-    column.append(button);
-  });
-  galleryColumns.append(column);
+    tile.append(img);
+  } else {
+    tile = document.createElement('figure');
+    tile.className = 'gallery-media';
+    if (entry.type === 'slideshow') {
+      const source = document.getElementById('alley-slideshow');
+      const show = source.cloneNode(true);
+      show.removeAttribute('id');
+      const dots = document.createElement('div');
+      dots.className = 'slide-dots';
+      tile.append(show, dots);
+    } else {
+      const shell = document.createElement('div');
+      shell.className = 'gallery-video-shell' + (entry.portrait ? ' gallery-video-shell--portrait' : '');
+      if (entry.type === 'youtube') {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${entry.id}?rel=0`;
+        frame.title = `${entry.title} — Video Design by Keziah Ramessar`;
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        shell.append(frame);
+      } else {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.src = entry.src;
+        video.setAttribute('aria-label', entry.title);
+        shell.append(video);
+      }
+      tile.append(shell);
+    }
+    const caption = document.createElement('figcaption');
+    caption.textContent = entry.title;
+    tile.append(caption);
+  }
+  tile.classList.add('scroll-reveal');
+  tile.style.setProperty('--reveal-delay', `${(index % 3) * 55}ms`);
+  return tile;
 }
+
+const galleryColumns = document.getElementById('gallery-columns');
+const columns = ['left', 'right'].map(side => {
+  const column = document.createElement('div');
+  column.className = `gallery-column gallery-column--${side}`;
+  galleryColumns.append(column);
+  return { el: column, height: side === 'left' ? 0.06 : 0 };
+});
+galleryOrder.forEach((entry, index) => {
+  const target = columns[0].height <= columns[1].height ? columns[0] : columns[1];
+  target.el.append(galleryTile(entry, index));
+  target.height += relativeHeight(entry) + 0.085;
+});
 
 // Accessible page links. Keep URL hashes so pages are bookmarkable.
 const pages = ['home','gallery','contact'];
@@ -171,6 +234,47 @@ document.addEventListener('keydown', event => {
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
+});
+
+// Slideshow: arrows on hover/focus, dots, keyboard arrows and swipe.
+document.querySelectorAll('.slideshow').forEach(show => {
+  const track = show.querySelector('.slideshow-track');
+  const slides = [...track.children];
+  const counter = show.querySelector('.slide-counter');
+  const dots = show.parentElement.querySelector('.slide-dots');
+  let index = 0;
+  const dotButtons = slides.map((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    dot.addEventListener('click', () => go(i));
+    dots?.append(dot);
+    return dot;
+  });
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(${-index * 100}%)`;
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    slides.forEach((slide, n) => slide.setAttribute('aria-hidden', n === index ? 'false' : 'true'));
+    dotButtons.forEach((dot, n) => dot.setAttribute('aria-current', n === index ? 'true' : 'false'));
+    // Warm up the next slide so it is ready when clicked.
+    slides[(index + 1) % slides.length].loading = 'eager';
+  }
+  show.querySelector('.slide-prev').addEventListener('click', () => go(index - 1));
+  show.querySelector('.slide-next').addEventListener('click', () => go(index + 1));
+  show.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
+  });
+  let startX = null;
+  show.addEventListener('touchstart', event => { startX = event.touches[0]?.clientX ?? null; }, { passive: true });
+  show.addEventListener('touchend', event => {
+    if (startX === null) return;
+    const distance = (event.changedTouches[0]?.clientX ?? startX) - startX;
+    if (Math.abs(distance) > 45) go(index + (distance > 0 ? -1 : 1));
+    startX = null;
+  }, { passive: true });
+  go(0);
 });
 
 // A static portfolio has no mail server; launch a pre-addressed message instead.

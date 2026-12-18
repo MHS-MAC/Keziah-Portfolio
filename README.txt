@@ -1,9 +1,14 @@
-Keziah Ramessar Portfolio — Version 4
+Keziah Ramessar Portfolio — Version 6
 
 For GitHub Pages: upload ALL files from this folder to the ROOT of your repository (same level as index.html). There is NO assets folder.
 
-New video: the-alley-fuels-waterloo-students.mp4 (required alongside index.html).
-
-To update an existing GitHub Pages website, you only need the three files from keziah-portfolio-v4-update-only.zip. Overwrite index.html and style.css, and upload the MP4.
+Changed in V5/V6 (overwrite these): index.html, style.css, script.js
+New in V5 (upload these):
+  sketchup-floorplan.png, sketchup-exterior.png, model-cutout.jpg   (Physical and Digital Modelling)
+  eating-enough.png                                                (Graphic Design)
+  alley-slide-1.jpg ... alley-slide-7.jpg, the-alley-brand-assessment.pdf   (slideshow)
 
 YouTube video embeds require internet. The Alley video plays from the included MP4.
+
+V6: the gallery now shows every piece from the home page (images, videos and the slideshow).
+DELETE model1.jpg from the repository — it was replaced by model-cutout.jpg (same photo, no duplicate).
