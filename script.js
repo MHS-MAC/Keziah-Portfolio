@@ -27,9 +27,9 @@ const byId = new Map(images.map(item => [item.id, item]));
 // two columns stay balanced without cropping anything.
 const galleryOrder = [
   'shore', 'fountain', 'lady', 'bridge', 'iceberg',
-  { type: 'youtube', id: 'C4yd-5yt0YA', title: 'Anhedonia' },
+  { type: 'youtube', id: 'C4yd-5yt0YA', title: 'Anhedonia - A short Film' },
   'model-cutout', 'bio', 'coast', 'sketchup-exterior',
-  { type: 'slideshow', title: 'The Alley — Brand Assessment' },
+  { type: 'slideshow', title: 'The Alley - Brand Assessment' },
   'iceberg2', 'eating', 'model2', 'sunset',
   { type: 'mp4', src: 'the-alley-fuels-waterloo-students.mp4', title: 'The Alley Fuels Waterloo Students', portrait: true },
   'sketchup-floorplan', 'board', 'model3',
@@ -255,10 +255,15 @@ document.querySelectorAll('.slideshow').forEach(show => {
     index = (i + slides.length) % slides.length;
     track.style.transform = `translateX(${-index * 100}%)`;
     counter.textContent = `${index + 1} / ${slides.length}`;
-    slides.forEach((slide, n) => slide.setAttribute('aria-hidden', n === index ? 'false' : 'true'));
+    slides.forEach((slide, n) => {
+      const current = n === index;
+      slide.setAttribute('aria-hidden', current ? 'false' : 'true');
+      slide.querySelectorAll('a').forEach(link => { link.tabIndex = current ? 0 : -1; });
+    });
     dotButtons.forEach((dot, n) => dot.setAttribute('aria-current', n === index ? 'true' : 'false'));
     // Warm up the next slide so it is ready when clicked.
-    slides[(index + 1) % slides.length].loading = 'eager';
+    const nextImage = slides[(index + 1) % slides.length].querySelector('img');
+    if (nextImage) nextImage.loading = 'eager';
   }
   show.querySelector('.slide-prev').addEventListener('click', () => go(index - 1));
   show.querySelector('.slide-next').addEventListener('click', () => go(index + 1));

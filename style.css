@@ -186,8 +186,6 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.video-project{transition:none!important}}
 
 /* V5: Graphic design poster pair, slideshow, 5-piece modelling grid, stacked videos. */
-.poster-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;width:min(100%,430px);margin:46px auto 0}
-.poster-pair .art-poster{width:100%;margin:0}
 
 .slideshow-feature{grid-column:1/-1;width:min(100%,980px);margin:90px auto 0;text-align:center}
 .slideshow-copy h3{font-size:clamp(20px,2vw,26px);font-weight:800;color:var(--muted);letter-spacing:-.4px;margin:0 0 8px}
@@ -222,7 +220,6 @@ a{color:inherit}
   .art-model--half{height:200px}
 }
 @media(max-width:720px){
-  .poster-pair{margin-top:30px;gap:12px}
   .slideshow-feature{margin-top:56px}
   .slide-nav{width:38px;height:38px;font-size:24px}
   .slide-prev{left:8px}.slide-next{right:8px}
@@ -251,3 +248,34 @@ a{color:inherit}
 .gallery-media .slide-nav{width:34px;height:34px;font-size:22px}
 .gallery-media .slide-prev{left:8px}.gallery-media .slide-next{right:8px}
 @media(max-width:720px){.gallery-media figcaption{font-size:10px;margin-top:6px}}
+
+/* V7: Graphic Design — four pieces on one grid with identical gaps.
+   Column widths follow each image's aspect ratio, so Exam Prep and the
+   infographic are exactly the same height (ratios locked), and the two tall
+   posters line up with the top of the heading and the bottom of the pair. */
+.feature-design{display:block}
+.design-row{--gap:clamp(18px,3vw,40px);display:grid;grid-template-columns:minmax(0,.53fr) minmax(0,.53fr) minmax(0,.8965fr) minmax(0,.6662fr);grid-template-rows:auto auto;column-gap:var(--gap);row-gap:28px;align-items:end;width:min(100%,1140px);margin:0 auto}
+.design-row .design-pieces,.design-row .poster-pair{display:contents}
+.design-row .art-tall{grid-row:1/3;max-width:none;width:100%;align-self:end}
+.design-row .feature-copy{grid-column:3/5;grid-row:1;align-self:end}
+.design-row .art-exam{grid-column:3;grid-row:2}
+.design-row .art-eating{grid-column:4;grid-row:2}
+.design-row .art-poster{width:100%;margin:0}
+.design-row .art img{width:100%;height:auto}
+.slideshow-feature{margin-top:100px}
+.slideshow-copy h3{margin-bottom:24px}
+
+.slide{flex:0 0 100%;position:relative;height:100%}
+.slide img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.slide-hotspot{position:absolute;z-index:1;border-radius:4px;outline:2px solid transparent;outline-offset:2px;transition:background .2s,outline-color .2s}
+.slide-hotspot:hover,.slide-hotspot:focus-visible{background:rgba(184,146,90,.12);outline-color:rgba(184,146,90,.85)}
+
+@media(max-width:720px){
+  .design-row{display:flex;flex-direction:column;gap:22px}
+  .design-row .feature-copy{order:-1}
+  .design-row .design-pieces{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,440px)}
+  .design-row .poster-pair{display:grid;grid-template-columns:minmax(0,.8965fr) minmax(0,.6662fr);gap:16px;width:min(100%,440px)}
+  .design-row .design-pieces,.design-row .poster-pair{align-self:center}
+  .design-row .art-tall,.design-row .art-exam,.design-row .art-eating{grid-column:auto;grid-row:auto}
+  .slideshow-feature{margin-top:60px}
+}

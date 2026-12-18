@@ -1,4 +1,4 @@
-Keziah Ramessar Portfolio — Version 6
+Keziah Ramessar Portfolio — Version 7
 
 For GitHub Pages: upload ALL files from this folder to the ROOT of your repository (same level as index.html). There is NO assets folder.
 
@@ -12,3 +12,4 @@ YouTube video embeds require internet. The Alley video plays from the included M
 
 V6: the gallery now shows every piece from the home page (images, videos and the slideshow).
 DELETE model1.jpg from the repository — it was replaced by model-cutout.jpg (same photo, no duplicate).
+V7: Graphic Design layout (even spacing, matched poster heights), clickable YouTube links on the last slideshow slide, title tweaks.
